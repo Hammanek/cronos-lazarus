@@ -1,6 +1,6 @@
 # LAZARUS — čeština pro rozšíření
 
-Three distinct Michroma layouts for a static community translation download page for **Cronos: The New Dawn / Lazarus**: left-aligned minimalist, centered cinematic portal and split-screen signal. Built with React, Vite and Framer Motion. No runtime backend is required.
+Three distinct Michroma layouts for a static community translation download page for **Cronos: Lazarus**: left-aligned minimalist, centered cinematic portal and split-screen signal. Built with React, Vite and Framer Motion. No runtime backend is required.
 
 ## Local preview
 
@@ -18,7 +18,7 @@ Open `http://127.0.0.1:4173/`.
 - **Průchod portálem:** `http://127.0.0.1:4173/?motion=portal`
 - **Signál:** `http://127.0.0.1:4173/?motion=signal`
 
-The switcher changes both the final composition and Framer Motion entrance without resetting downloads. **Přehrát animaci znovu** replays the current variant without reloading or incrementing the counter. Reduced-motion preferences show the readable final composition immediately. Default local preview explicitly uses the bundled PAK. A query `?demo=1` also forces the preview download path. The local counter is explicitly labelled as downloads in the current browser. It is not a public popularity metric.
+The switcher changes both the final composition and Framer Motion entrance without resetting downloads. **Přehrát animaci znovu** replays the current variant without reloading or incrementing the counter. Reduced-motion preferences show the readable final composition immediately. The default build targets the total public GitHub PAK count; until an actual repository is configured it shows an unavailable statistic rather than a local substitute. Explicit local preview uses `VITE_PREVIEW_MODE=true` or `?demo=1`. The local counter is explicitly labelled as downloads in the current browser. It is not a public popularity metric.
 
 ## Production build
 

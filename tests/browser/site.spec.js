@@ -99,6 +99,17 @@ for (const mode of variants) {
   });
 }
 
+test('selected quiet heading fits its content box at the reported desktop width', async ({ page }) => {
+  await page.setViewportSize({ width: 1494, height: 940 });
+  await ready(page, '/?demo=1&motion=quiet');
+  const overflow = await page.locator('h1').evaluate((title) => {
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    return range.getBoundingClientRect().right - document.querySelector('.hero__title-mask').getBoundingClientRect().right;
+  });
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
 test('selected quiet layout survives 447px and zoomed narrow view without clipped text or padding collision', async ({ page }) => {
   for (const width of [447, 223]) {
     await page.setViewportSize({ width, height: 792 });

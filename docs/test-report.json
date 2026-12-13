@@ -4,13 +4,14 @@
   "unit_tests": { "command": "npm test", "passed": 37, "failed": 0 },
   "browser_tests": {
     "command": "npm run test:browser",
-    "passed": 17,
+    "passed": 18,
     "failed": 0,
     "system_browser": "Chrome via Playwright",
     "variants": ["quiet", "portal", "signal"],
-    "widths": [1440, 447, 390, 320, 223],
+    "widths": [1494, 1440, 447, 390, 320, 223],
     "distinct_final_layouts_checked": true,
     "actual_animation_and_replay_checked": true,
+    "actual_inline_text_bounds_checked_at_reported_1494_width": true,
     "reduced_motion_final_state_checked": true,
     "local_pak_download_and_persisted_count_checked": true,
     "storage_getter_denied_checked_in_browser": true,
@@ -22,7 +23,7 @@
   "full_gate": {
     "command": "npm run verify:all",
     "result": "PASS",
-    "proof": "Fresh full gate after selected-quiet mobile flow, persistent download state and visible Czech/SEO updates: 37 Node tests and 17 Playwright tests passed. The default preview was rebuilt separately and returned HTTP 200."
+    "proof": "Fresh full gate after exact-name correction, public-by-default statistics and measured quiet-heading repair at 1494px: 37 Node tests and 18 Playwright tests passed. The default preview was rebuilt separately."
   },
   "artifact": {
     "name": "Cronos-Windows_P.pak",

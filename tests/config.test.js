@@ -7,7 +7,7 @@ import { PREVIEW_MODES, SITE_CONFIG, normalizeMotion } from '../src/siteConfig.j
 test('canonical content identifies Lazarus and tells the visitor what to do', () => {
   assert.equal(CONTENT.title, 'LAZARUS');
   assert.equal(CONTENT.subtitle, 'Čeština pro Cronos: Lazarus');
-  assert.equal(CONTENT.description, 'Komunitní čeština pro hru Cronos: The New Dawn – Lazarus. Stáhněte český PAK a nainstalujte ho ve třech jednoduchých krocích.');
+  assert.equal(CONTENT.description, 'Komunitní čeština pro hru Cronos: Lazarus. Stáhněte český PAK a nainstalujte ho ve třech jednoduchých krocích.');
 });
 
 test('canonical content contains the three recorded figures without inflating them', () => {
@@ -40,9 +40,9 @@ test('three exact motion names are the only alternatives and input falls back sa
   assert.equal(normalizeMotion(null), 'quiet');
 });
 
-test('configuration starts in an honest local preview with an exact PAK asset', () => {
+test('default configuration does not relabel local demo downloads as total public downloads', () => {
   assert.equal(SITE_CONFIG.pakAssetName, 'Cronos-Windows_P.pak');
-  assert.equal(SITE_CONFIG.preview, true);
+  assert.equal(SITE_CONFIG.preview, false);
   assert.deepEqual(SITE_CONFIG.github, { owner: '', repo: '' });
   assert.equal(LOCAL_COUNTER_LABEL, 'Stažení v tomto prohlížeči');
   assert.doesNotMatch(LOCAL_COUNTER_LABEL, /globálně|celkem stažení z GitHubu/i);

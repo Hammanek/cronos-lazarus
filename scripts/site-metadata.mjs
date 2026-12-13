@@ -1,5 +1,5 @@
-const SITE_TITLE = 'Cronos: The New Dawn – Lazarus čeština | Ke stažení';
-const SITE_DESCRIPTION = 'Komunitní čeština pro Cronos: The New Dawn – Lazarus. Stažení českého PAKu a instalace ve třech krocích.';
+const SITE_TITLE = 'Cronos: Lazarus čeština | Ke stažení';
+const SITE_DESCRIPTION = 'Komunitní čeština pro Cronos: Lazarus. Stažení českého PAKu a instalace ve třech krocích.';
 
 function normalizeSite(input) {
   const site = new URL(input);
