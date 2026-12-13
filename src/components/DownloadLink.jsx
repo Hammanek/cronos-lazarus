@@ -6,10 +6,16 @@ import { shouldInterceptDownload, startLocalDownload } from '../hooks/localDownl
 export default function DownloadLink({ config, isDemo, onRegisteredDownload, className = '' }) {
   const [downloading, setDownloading] = useState(false);
   const [failed, setFailed] = useState(false);
-  const hasRepository = Boolean(config.github?.owner && config.github?.repo);
-  const url = hasRepository
-    ? releaseUrl({ owner: config.github.owner, repo: config.github.repo, assetName: config.pakAssetName })
-    : new URL(`downloads/${config.pakAssetName}`, document.baseURI).href;
+  let url = new URL(`downloads/${config.pakAssetName}`, document.baseURI).href;
+  let hasRepository = false;
+  if (!isDemo) {
+    try {
+      url = releaseUrl({ owner: config.github.owner, repo: config.github.repo, assetName: config.pakAssetName });
+      hasRepository = true;
+    } catch {
+      // An incomplete or invalid GitHub configuration leaves the local package URL intact.
+    }
+  }
   const locallyAvailable = isDemo || !hasRepository;
 
   const onClick = async (event) => {

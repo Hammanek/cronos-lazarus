@@ -8,8 +8,9 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "test": "node --test tests/*.test.js",
-    "test:browser": "playwright test",
-    "verify": "npm test && vite build"
+    "test:browser": "node scripts/build-test.mjs && playwright test",
+    "verify": "npm test && vite build",
+    "verify:all": "npm run verify && npm run test:browser"
   },
   "dependencies": {
     "motion": "^15.0.2",

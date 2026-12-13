@@ -47,8 +47,9 @@ test('production entry and stylesheet resolve assets relative to the project pag
   const entry = readFileSync(local('index.html'), 'utf8');
   const fonts = readFileSync(local('public', 'fonts.css'), 'utf8');
   const hero = readFileSync(local('src', 'components', 'Hero.jsx'), 'utf8');
-  assert.match(entry, /href="%PUBLIC_URL%\/fonts\.css"/);
-  assert.match(entry, /href="%PUBLIC_URL%\/media\/lazarus-rift\.webp"/);
+  assert.match(entry, /href="\.\/fonts\.css"/);
+  assert.match(entry, /href="\.\/media\/lazarus-rift\.webp"/);
+  assert.doesNotMatch(entry, /%PUBLIC_URL%/);
   assert.match(fonts, /font-family:\s*Michroma/);
   assert.match(hero, /src="\.\/media\/lazarus-rift\.webp"/);
   assert.doesNotMatch(entry, /(?:src|href)="\/(media|fonts|downloads)\//);

@@ -1,0 +1,18 @@
+{
+  "id": 8675309,
+  "tag_name": "test-only-release",
+  "html_url": "https://github.com/cronos-test/cronos-test-lazarus/releases/tag/test-only-release",
+  "assets": [
+    {
+      "id": 101,
+      "name": "Cronos-Windows_P.pak",
+      "browser_download_url": "https://github.com/cronos-test/cronos-test-lazarus/releases/download/test-only-release/Cronos-Windows_P.pak",
+      "download_count": 137
+    },
+    {
+      "id": 102,
+      "name": "README-only-never-add-this.txt",
+      "download_count": 9881
+    }
+  ]
+}
