@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: 'list',
   use: {
     browserName: 'chromium',
-    channel: 'chrome',
+    channel: process.env.CI ? undefined : 'chrome',
     headless: true,
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 1440, height: 900 },

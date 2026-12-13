@@ -43,6 +43,10 @@ Do not commit a real `.env` or any credentials. They keep no client secrets here
 
 At the user's request, the empty public repository [Hammanek/cronos-lazarus](https://github.com/Hammanek/cronos-lazarus) was created on 2026-12-13 through the authenticated GitHub CLI. Its empty state and public visibility were verified. **No source code, PAK, Release or website publication has been uploaded yet.** Those publication steps require separate explicit approval.
 
+For this configured repository, `npm run build:production` uses `Hammanek/cronos-lazarus` and `https://hammanek.github.io/cronos-lazarus/`, unless explicitly overridden by the public Vite environment variables. The repository's `.github/workflows/deploy-pages.yml` verifies the app before uploading this same `dist/` to GitHub Pages.
+
+The live PAK statistic is read from the exact asset in this repository's latest public Release. The localized package is provided both as a public release asset and a local fallback in `public/downloads/`; it is not regenerated during deployment.
+
 ## Verification
 
 ```sh
@@ -59,7 +63,7 @@ The accepted PAK from the preserved current translation is byte-identical to `pu
 
 `ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c`.
 
-The source game and installed PAKs are outside this project and are not modified by the build. Neither game runtime nor DLC runtime was used as verification. Generation of the mock scene does not constitute official game artwork; final publication may replace it with an approved real screenshot.
+The source game and installed PAKs are outside this project and are not modified by the build. The original-game hash check is marked skipped when those user-workstation files are absent (for example in CI); package/manifest hash validation always runs. Neither game runtime nor DLC runtime was used as verification. Generation of the mock scene does not constitute official game artwork; final publication may replace it with an approved real screenshot.
 
 ## Structure
 

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { createReadStream, readFileSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,9 +38,16 @@ test('demo PAK preserves the exact current Czech package and records its hash', 
   assert.equal(manifest.assetName, 'Cronos-Windows_P.pak');
 });
 
-test('the actual original game PAKs remain at their recorded hashes', async () => {
-  assert.equal(await hashFile('D:\\Games\\Cronos The New Dawn Lazarus\\Cronos\\Content\\Paks\\Cronos-Windows.pak'), 'c544efd624f04769b0dad715749738c6435600bff73f450f7e35731f6921cb67');
-  assert.equal(await hashFile('D:\\Games\\Cronos The New Dawn Lazarus\\Cronos\\Content\\Paks\\Cronos-Windows_P.pak'), expectedPakHash);
+test('the actual original game PAKs remain at their recorded hashes when installed locally', async (t) => {
+  const paks = [
+    { path: 'D:\\Games\\Cronos The New Dawn Lazarus\\Cronos\\Content\\Paks\\Cronos-Windows.pak', hash: 'c544efd624f04769b0dad715749738c6435600bff73f450f7e35731f6921cb67' },
+    { path: 'D:\\Games\\Cronos The New Dawn Lazarus\\Cronos\\Content\\Paks\\Cronos-Windows_P.pak', hash: expectedPakHash },
+  ];
+  if (paks.some((pak) => !existsSync(pak.path))) {
+    t.skip('Source-game verification requires the user workstation; CI does not contain game files.');
+    return;
+  }
+  for (const pak of paks) assert.equal(await hashFile(pak.path), pak.hash);
 });
 
 test('production entry and stylesheet resolve assets relative to the project page', () => {
