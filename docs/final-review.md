@@ -18,7 +18,9 @@ No separate hero runtime hides text for reduced-motion users. Chrome checks exer
 - GitHub-provided asset digest: `sha256:ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c`.
 - The real public site's download link opened a real GitHub PAK download; the received file's SHA-256 was independently computed and matched the preserved package exactly.
 - The first Pages workflow failed on a source-PNG path that existed only on the authoring workstation. It was diagnosed from the actual failed log and corrected without weakening validation of the deployed WebP. Run 49140585516 subsequently passed the CI build and Pages deployment: 39 Node tests at that revision, 38 passes plus one explicitly reported original-game-file skip, and 18 passing browser tests.
-- This static revision received a separate local browser gate before its public push. Its subsequent workflow URL and final public screenshot/runtime checks are tracked in ignored deployment evidence rather than inferred from a previous deployment.
+- The static revision passed local Node/browser gates and public workflow [49142880657](https://github.com/Hammanek/cronos-lazarus/actions/runs/49142880657): 36 Node tests in CI (35 passes, one explicit workstation-only game-file skip) and 11 passing browser tests.
+- Final public Chrome acceptance passed at 2026-12-13T17:56:05.676Z: 1494px full content width (1366px details), no hero animations or preview controls, correct Czech title, no rejected image note, no glyph clipping, no mobile overflow, natural fact flow at 390px, and no browser/resource errors. The preview succeeded with the exact game names, without a PowerShell-literal encoding false-negative in the first ad-hoc comparator.
+- Actual public UI and the public API both report **2** downloads of the exact PAK asset at final verification. This is a GitHub asset count, not unique people or installations. Real PAK download and SHA equality had been separately verified earlier.
 
 ## Download counting and measurement limits
 

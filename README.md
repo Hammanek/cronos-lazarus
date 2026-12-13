@@ -39,7 +39,7 @@ The visible H2 names **Čeština pro Cronos: Lazarus**; the document title, usef
 
 Do not commit a real `.env` or any credentials. They keep no client secrets here. Browser reads use the public endpoint `GET /repos/{owner}/{repo}/releases/latest` and include **only** the exact PAK asset's `download_count`. No GitHub Personal Access Token is used or should be embedded. An unconfigured repository, failed request, and missing or invalid package count show an unavailable state rather than pretending zero downloads.
 
-At the user's request, the empty public repository [Hammanek/cronos-lazarus](https://github.com/Hammanek/cronos-lazarus) was created on 2026-12-13 through the authenticated GitHub CLI. Its empty state and public visibility were verified. **No source code, PAK, Release or website publication has been uploaded yet.** Those publication steps require separate explicit approval.
+At the user's request, the empty public repository [Hammanek/cronos-lazarus](https://github.com/Hammanek/cronos-lazarus) was created on 2026-12-13 through the authenticated GitHub CLI. Its initial empty state and public visibility were verified. After separate explicit approval, the source, PAK Release `v1.0.0` and GitHub Pages deployment were published. The live page and its actual public download counter were subsequently verified in Chrome: **https://hammanek.github.io/cronos-lazarus/**.
 
 For this configured repository, `npm run build:production` uses `Hammanek/cronos-lazarus` and `https://hammanek.github.io/cronos-lazarus/`, unless explicitly overridden by the public Vite environment variables. The repository's `.github/workflows/deploy-pages.yml` verifies the app before uploading this same `dist/` to GitHub Pages.
 

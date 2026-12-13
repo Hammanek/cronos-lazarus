@@ -1,5 +1,5 @@
 {
-  "status": "static_revision_verified_locally_pending_public_deploy",
+  "status": "published_and_verified_publicly",
   "scope": "Final single static Cronos: Lazarus download page. Earlier three-motion variants and controls were deliberately removed by user request.",
   "unit_tests": { "command": "npm test", "passed": 36, "failed": 0, "skipped": 0 },
   "browser_tests": {
@@ -35,7 +35,10 @@
     "successful_previous_deployment_run": "https://github.com/Hammanek/cronos-lazarus/actions/runs/49140585516",
     "previous_ci_node_result": "39 total, 38 passed, 1 explicit external-game-file skip",
     "previous_ci_browser_result": "18 passed",
-    "later_static_revision_pending_this_deploy": true
+    "later_static_revision_pending_this_deploy": false,
+    "successful_static_deployment_run": "https://github.com/Hammanek/cronos-lazarus/actions/runs/49142880657",
+    "static_ci_node_result": "36 total, 35 passed, 1 explicit external-game-file skip",
+    "static_ci_browser_result": "11 passed"
   },
   "public_asset_download": {
     "actual_public_download_completed": true,
@@ -44,7 +47,10 @@
     "api_count_immediately_before_checked_download": 0,
     "count_increase_within_first_30_seconds_observed": false,
     "github_some_counters_may_be_batched": true,
-    "browser_download_does_not_fabricate_global_count": true
+    "browser_download_does_not_fabricate_global_count": true,
+    "api_total_after_batching_and_at_final_acceptance": 2,
+    "visible_total_matches_public_api": true,
+    "count_denotes_asset_downloads_not_unique_people_or_installations": true
   },
   "screenshots": {
     "path": ".superpowers/sdd/2026-12-13-distinct-motion-designs/browser/static-final/",
@@ -59,5 +65,5 @@
     "google_indexing_or_ranking_not_claimed": true,
     "no_pat_embedded": true
   },
-  "note": "Final public acceptance of the static revision is performed after its deployment, not inferred from a previous version's successful run."
+  "note": "Final live Chrome acceptance passed at 2026-12-13T17:56:05.676Z: exact Czech title, full-width static hero, no preview panel, no hero animations, rejected note removed, no glyph clipping or horizontal overflow, and actual GitHub count matching public API (2). Mobile 390px natural fact flow and no browser/resource errors were also verified. PAK source and game-runtime constraints remain exactly as documented."
 }
