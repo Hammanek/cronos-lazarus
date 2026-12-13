@@ -1,14 +1,14 @@
 {
-  "status": "acceptance_proven_pending_independent_review",
+  "status": "local_acceptance_proven_not_published",
   "scope": "Three visibly distinct Lazarus layouts with finite Framer Motion entrances, manual replay and resilient download counters; local acceptance only",
-  "unit_tests": { "command": "npm test", "passed": 34, "failed": 0 },
+  "unit_tests": { "command": "npm test", "passed": 37, "failed": 0 },
   "browser_tests": {
     "command": "npm run test:browser",
-    "passed": 15,
+    "passed": 17,
     "failed": 0,
     "system_browser": "Chrome via Playwright",
     "variants": ["quiet", "portal", "signal"],
-    "widths": [1440, 390, 320],
+    "widths": [1440, 447, 390, 320, 223],
     "distinct_final_layouts_checked": true,
     "actual_animation_and_replay_checked": true,
     "reduced_motion_final_state_checked": true,
@@ -22,7 +22,7 @@
   "full_gate": {
     "command": "npm run verify:all",
     "result": "PASS",
-    "proof": "Executed after all three-layout/replay and storage fixes: 34 Node tests and 15 Playwright tests passed. Latest revision's screenshot output directory was corrected after this gate and must be regenerated."
+    "proof": "Fresh full gate after selected-quiet mobile flow, persistent download state and visible Czech/SEO updates: 37 Node tests and 17 Playwright tests passed. The default preview was rebuilt separately and returned HTTP 200."
   },
   "artifact": {
     "name": "Cronos-Windows_P.pak",
@@ -56,7 +56,14 @@
     "GAME_RUNTIME_NOT_RUN": true,
     "no_game_pak_modification_or_runtime_launch_performed": true
   },
-  "independent_code_review": "PENDING on corrected three-layout implementation",
+  "independent_code_review": "COMPLETED: distinct layouts and original storage fixes accepted; one Important replay/remount issue was fixed and retested with a deferred request. Two minor coverage/resource-cleanup notes remain explicitly deferred.",
+  "seo": {
+    "visible_title_and_game_name_checked": true,
+    "title_description_robots_local_image_checked": true,
+    "absolute_site_url_required_for_canonical_social_and_sitemap": true,
+    "production_domain_not_fabricated": true,
+    "google_indexing_or_ranking_not_tested_or_promised": true
+  },
   "final_comparison_urls": [
     "http://127.0.0.1:4173/?demo=1&motion=quiet",
     "http://127.0.0.1:4173/?demo=1&motion=portal",

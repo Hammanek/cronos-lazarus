@@ -174,6 +174,10 @@ a:active, button:active { transform: translateY(1px); }
   .hero--signal .hero__scene { clip-path: inset(0 0 62% 0); object-position: 55% center; }
   .hero--signal .hero__shade { background: linear-gradient(0deg, #030a0efc 16%, #030b0eee 55%, #02090d44 100%); }
   .hero--signal .hero__details { padding-left: 18px; }
+  .hero--quiet { display: block; min-height: max(660px, calc(100svh - 170px)); }
+  .hero--quiet .hero__copy { width: 100%; max-width: none; min-width: 0; padding: 120px var(--edge) 44px; }
+  .hero--quiet h1 { font-size: clamp(20px, 8.9vw, 53px); }
+  .hero--quiet .hero__facts { position: relative; inset: auto; margin: 0 var(--edge); padding: 20px 0 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

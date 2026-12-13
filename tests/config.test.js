@@ -6,8 +6,8 @@ import { PREVIEW_MODES, SITE_CONFIG, normalizeMotion } from '../src/siteConfig.j
 
 test('canonical content identifies Lazarus and tells the visitor what to do', () => {
   assert.equal(CONTENT.title, 'LAZARUS');
-  assert.equal(CONTENT.subtitle, 'Čeština pro rozšíření');
-  assert.equal(CONTENT.description, 'Česká lokalizace rozšíření a aktuálního obsahu hry.');
+  assert.equal(CONTENT.subtitle, 'Čeština pro Cronos: Lazarus');
+  assert.equal(CONTENT.description, 'Komunitní čeština pro hru Cronos: The New Dawn – Lazarus. Stáhněte český PAK a nainstalujte ho ve třech jednoduchých krocích.');
 });
 
 test('canonical content contains the three recorded figures without inflating them', () => {

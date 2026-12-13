@@ -99,6 +99,27 @@ for (const mode of variants) {
   });
 }
 
+test('selected quiet layout survives 447px and zoomed narrow view without clipped text or padding collision', async ({ page }) => {
+  for (const width of [447, 223]) {
+    await page.setViewportSize({ width, height: 792 });
+    await ready(page, '/?motion=quiet&demo=1');
+    const metrics = await page.evaluate(() => {
+      const title = document.querySelector('h1');
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      const textBounds = range.getBoundingClientRect();
+      const mask = document.querySelector('.hero__title-mask').getBoundingClientRect();
+      const copy = document.querySelector('.hero__copy').getBoundingClientRect();
+      const facts = document.querySelector('.hero__facts').getBoundingClientRect();
+      return { textRight: textBounds.right, maskRight: mask.right, copyBottom: copy.bottom, factsTop: facts.top, flow: getComputedStyle(document.querySelector('.hero')).display };
+    });
+    expect(metrics.flow).toBe('block');
+    expect(metrics.textRight).toBeLessThanOrEqual(metrics.maskRight + 1);
+    expect(metrics.copyBottom).toBeLessThanOrEqual(metrics.factsTop + 1);
+    await page.screenshot({ path: `${shots}/quiet-zoom-${width}.png`, fullPage: true });
+  }
+});
+
 test('variants have truly distinct settled layouts and a replayable motion', async ({ page }) => {
   const layouts = [];
   for (const [mode, position] of [['quiet', 0], ['portal', 1], ['signal', 2]]) {
@@ -175,6 +196,33 @@ test('demo downloads the real PAK and persists exactly one local count', async (
   expect(await page.evaluate((key) => localStorage.getItem(key), storageKey)).toBe('1');
   await ready(page, '/?demo=1');
   await expect(page.locator('.download-counter__value')).toHaveText('1');
+});
+
+test('replay cannot reset an in-flight download or create a second transfer', async ({ page }) => {
+  let releaseFetch;
+  const gate = new Promise((resolve) => { releaseFetch = resolve; });
+  let requests = 0;
+  await page.route('**/downloads/Cronos-Windows_P.pak', async (route) => {
+    requests += 1;
+    await gate;
+    await route.continue();
+  });
+  await ready(page, '/?demo=1&motion=quiet');
+  const requested = page.waitForRequest('**/downloads/Cronos-Windows_P.pak');
+  await page.getByRole('link', { name: 'Stáhnout češtinu' }).click();
+  await requested;
+  const link = page.locator('.download-link');
+  await expect(link).toHaveAttribute('aria-disabled', 'true');
+  await page.getByRole('button', { name: 'Přehrát animaci znovu' }).click();
+  await expect(link).toHaveAttribute('aria-disabled', 'true');
+  await link.click({ force: true });
+  expect(requests).toBe(1);
+  const downloaded = page.waitForEvent('download');
+  releaseFetch();
+  expect((await downloaded).suggestedFilename()).toBe('Cronos-Windows_P.pak');
+  await expect.poll(async () => page.evaluate((key) => localStorage.getItem(key), storageKey)).toBe('1');
+  await expect(link).toContainText('Stáhnout češtinu');
+  await expect(link).toHaveAttribute('aria-disabled', 'false');
 });
 
 test('a failed local download leaves counter untouched and reports failure', async ({ page }) => {

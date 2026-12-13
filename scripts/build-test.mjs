@@ -12,5 +12,6 @@ execFileSync(process.execPath, [vite, 'build'], {
     VITE_PREVIEW_MODE: 'false',
     VITE_GITHUB_OWNER: 'cronos-test',
     VITE_GITHUB_REPO: 'cronos-test-lazarus',
+    VITE_SITE_URL: 'https://cronos-test.github.io/cronos-test-lazarus/',
   },
 });

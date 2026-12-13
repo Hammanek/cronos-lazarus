@@ -34,7 +34,10 @@ Production needs a real GitHub repository and a published Release containing **`
 VITE_PREVIEW_MODE=false
 VITE_GITHUB_OWNER=actual-owner
 VITE_GITHUB_REPO=actual-repo
+VITE_SITE_URL=https://actual-domain.example/actual-project/
 ```
+
+The visible H2 names **Čeština pro Cronos: Lazarus**; the document title, useful Czech description, accessible content and Robots metadata target real search intent without keyword stuffing. `VITE_SITE_URL` must be the **actual public absolute page address**, including a project subpath. Only then does the build emit the canonical/Open Graph image URLs and `sitemap.xml`; robots.txt also receives its actual absolute Sitemap reference. Do not publish the fictitious test domain. These are technical/search-content foundations, not a promise of a particular Google position; indexing and live search performance require Search Console and a deployed site.
 
 Do not commit a real `.env` or any credentials. They keep no client secrets here. Browser reads use the public endpoint `GET /repos/{owner}/{repo}/releases/latest` and include **only** the exact PAK asset's `download_count`. No GitHub Personal Access Token is used or should be embedded. An unconfigured repository, failed request, and missing or invalid package count show an unavailable state rather than pretending zero downloads.
 

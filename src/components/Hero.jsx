@@ -16,7 +16,6 @@ export default function Hero({ motionMode, replayKey = 0 }) {
   const reducedMotion = useReducedMotion();
   const composition = MOTION_VARIANTS[MOTION_NAMES[motionMode]];
   const downloads = useDownloadCount(SITE_CONFIG);
-  const textMotion = getMotionProps(composition.title, reducedMotion);
 
   return (
     <>
@@ -38,7 +37,7 @@ export default function Hero({ motionMode, replayKey = 0 }) {
             <motion.h1
               key={`${motionMode}-${replayKey}-title`}
               id="hero-title"
-              {...textMotion}
+              {...getMotionProps(composition.title, reducedMotion)}
             >
               {CONTENT.title}
             </motion.h1>
@@ -50,7 +49,6 @@ export default function Hero({ motionMode, replayKey = 0 }) {
             {...getMotionProps(composition.line, reducedMotion)}
           />
           <motion.div
-            key={`${motionMode}-${replayKey}-description`}
             className="hero__details"
             initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

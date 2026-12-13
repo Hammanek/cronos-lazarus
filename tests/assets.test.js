@@ -15,7 +15,7 @@ async function hashFile(path) {
   return hash.digest('hex');
 }
 
-test('local scene is present and meaningfully compressed without rescaling', async () => {
+test('the original local scene stays compressed without rescaling', async () => {
   const path = local('public', 'media', 'lazarus-rift.webp');
   const source = 'C:\\Users\\Jirka\\AppData\\Local\\Temp\\opencode\\Cronos-github-visuals\\.superpowers\\brainstorm\\824-1797172438\\content\\lazarus-return-clean-local.png';
   assert.equal(statSync(path).size < statSync(source).size / 2, true);

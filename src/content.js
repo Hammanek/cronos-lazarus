@@ -1,8 +1,8 @@
 export const CONTENT = Object.freeze({
   title: 'LAZARUS',
-  subtitle: 'Čeština pro rozšíření',
-  description: 'Česká lokalizace rozšíření a aktuálního obsahu hry.',
-  hero: 'LAZARUS — Čeština pro rozšíření',
+  subtitle: 'Čeština pro Cronos: Lazarus',
+  description: 'Komunitní čeština pro hru Cronos: The New Dawn – Lazarus. Stáhněte český PAK a nainstalujte ho ve třech jednoduchých krocích.',
+  hero: 'Cronos: The New Dawn – Lazarus — komunitní čeština',
   facts: [
     { value: '239', label: 'podstatných oprav' },
     { value: '672', label: 'vlastních úprav' },
