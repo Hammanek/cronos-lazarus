@@ -25,11 +25,11 @@ export default function Hero({ motionMode }) {
         <a className="site-header__install" href="#instalace">Instalace</a>
       </header>
       <section className={`hero hero--${motionMode}`} aria-labelledby="hero-title">
-        <motion.div
+        <motion.img
           key={`${motionMode}-scene`}
           className="hero__scene"
-          role="img"
-          aria-label="Zasněžená průmyslová krajina pod časovou anomálií"
+          src="./media/lazarus-rift.webp"
+          alt="Zasněžená průmyslová krajina pod časovou anomálií"
           {...getMotionProps(composition.scene, reducedMotion)}
         />
         <div className="hero__shade" aria-hidden="true" />

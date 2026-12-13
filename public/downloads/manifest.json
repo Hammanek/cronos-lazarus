@@ -1,0 +1,7 @@
+{
+  "assetName": "Cronos-Windows_P.pak",
+  "sourceSha256": "ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c",
+  "artifactSha256": "ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c",
+  "source": "CZ-Lazarus-reconstruction/input/current-P-before-comparison.pak",
+  "transformation": "byte-identical copy"
+}
