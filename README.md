@@ -41,7 +41,7 @@ The visible H2 names **Čeština pro Cronos: Lazarus**; the document title, usef
 
 Do not commit a real `.env` or any credentials. They keep no client secrets here. Browser reads use the public endpoint `GET /repos/{owner}/{repo}/releases/latest` and include **only** the exact PAK asset's `download_count`. No GitHub Personal Access Token is used or should be embedded. An unconfigured repository, failed request, and missing or invalid package count show an unavailable state rather than pretending zero downloads.
 
-No GitHub repository, URL, release or publication has been created by this project so far.
+At the user's request, the empty public repository [Hammanek/cronos-lazarus](https://github.com/Hammanek/cronos-lazarus) was created on 2026-12-13 through the authenticated GitHub CLI. Its empty state and public visibility were verified. **No source code, PAK, Release or website publication has been uploaded yet.** Those publication steps require separate explicit approval.
 
 ## Verification
 

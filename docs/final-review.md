@@ -40,9 +40,13 @@ Vite deliberately reports that the relative `./fonts.css` public link resolves a
 
 The local illustrative scene remains 73,674 bytes with upstream/local font license material. The retained PAK is byte-identical to its preserved source: SHA-256 `ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c`.
 
+## Repository handoff after user authorization
+
+The authenticated account is `Hammanek`. The user explicitly requested repository creation. Empty public `https://github.com/Hammanek/cronos-lazarus` was created through GitHub CLI and read back (`visibility: PUBLIC`, `isEmpty: true`). This is not source publication: no code, PAK or site was pushed, no Release exists and the total asset count remains unavailable until a separately approved Release/deployment is completed.
+
 ## Limits and handoff
 
-- Actual GitHub owner/repository/Release have not been supplied. The test repository is fictitious and intercepted, so real repository availability is not tested.
+- The public repository now exists and is explicitly empty, as documented above. No real Release exists yet. The test repository in browser fixtures remains fictitious and intercepted, so a genuine PAK download count is not proven.
 - Permission/license questions about the original derived translation are not declared solved; attribution is retained without inventing an upstream license.
 - The illustrative landscape is not official game artwork. Game and DLC runtime has not been launched.
 - Browser acceptance targets system Chrome; other browser engines have not been tested.

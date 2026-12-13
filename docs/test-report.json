@@ -47,6 +47,10 @@
   "public_mode": {
     "method": "latest GitHub Release exact PAK asset download_count",
     "live_repository_tested": false,
+    "actual_owner_repository_created_empty": "https://github.com/Hammanek/cronos-lazarus",
+    "repository_visibility_verified_public": true,
+    "repository_emptiness_verified": true,
+    "code_pak_release_not_uploaded": true,
     "test_repository_is_fictional_and_intercepted": true,
     "missing_or_invalid_configuration_does_not_fabricate_zero": true,
     "unavailable_persistence_does_not_fabricate_zero": true,
@@ -54,6 +58,9 @@
   },
   "external_boundaries": {
     "GITHUB_PUBLICATION_NOT_RUN": true,
+    "github_empty_repository_created_by_explicit_user_request": true,
+    "github_code_push_not_run": true,
+    "github_pak_release_not_run": true,
     "GAME_RUNTIME_NOT_RUN": true,
     "no_game_pak_modification_or_runtime_launch_performed": true
   },
