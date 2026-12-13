@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { CONTENT, LOCAL_COUNTER_LABEL } from '../src/content.js';
-import { PREVIEW_MODES, SITE_CONFIG, normalizeMotion } from '../src/siteConfig.js';
+import { SITE_CONFIG } from '../src/siteConfig.js';
 
 test('canonical content identifies Lazarus and tells the visitor what to do', () => {
   assert.equal(CONTENT.title, 'LAZARUS');
@@ -27,17 +27,6 @@ test('installation stays three short steps with a real PAK filename', () => {
     assert.equal(JSON.stringify(CONTENT).includes(forbidden), false);
   }
   assert.equal(CONTENT.hero.includes('Kubinx'), false);
-});
-
-test('three exact motion names are the only alternatives and input falls back safely', () => {
-  assert.deepEqual(PREVIEW_MODES, ['quiet', 'portal', 'signal']);
-  assert.equal(normalizeMotion('quiet'), 'quiet');
-  assert.equal(normalizeMotion('portal'), 'portal');
-  assert.equal(normalizeMotion('signal'), 'signal');
-  assert.equal(normalizeMotion('QUIET'), 'quiet');
-  assert.equal(normalizeMotion('unexpected'), 'quiet');
-  assert.equal(normalizeMotion('Portal'), 'quiet');
-  assert.equal(normalizeMotion(null), 'quiet');
 });
 
 test('default configuration does not relabel local demo downloads as total public downloads', () => {

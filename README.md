@@ -1,6 +1,6 @@
 # LAZARUS — čeština pro rozšíření
 
-Three distinct Michroma layouts for a static community translation download page for **Cronos: Lazarus**: left-aligned minimalist, centered cinematic portal and split-screen signal. Built with React, Vite and Framer Motion. No runtime backend is required.
+The selected, static Michroma community translation download page for **Cronos: Lazarus**. Built with React and Vite, with one quiet full-width composition. The final hero intentionally has no animation library, animated hero, preview selector or replay controls. No runtime backend is required.
 
 ## Local preview
 
@@ -14,11 +14,9 @@ npm run preview
 
 Open `http://127.0.0.1:4173/`.
 
-- **Tichá anomálie:** `http://127.0.0.1:4173/?motion=quiet`
-- **Průchod portálem:** `http://127.0.0.1:4173/?motion=portal`
-- **Signál:** `http://127.0.0.1:4173/?motion=signal`
+The public site is **https://hammanek.github.io/cronos-lazarus/**. Local preview is available at `http://127.0.0.1:4173/`.
 
-The switcher changes both the final composition and Framer Motion entrance without resetting downloads. **Přehrát animaci znovu** replays the current variant without reloading or incrementing the counter. Reduced-motion preferences show the readable final composition immediately. The default build targets the total public GitHub PAK count; until an actual repository is configured it shows an unavailable statistic rather than a local substitute. Explicit local preview uses `VITE_PREVIEW_MODE=true` or `?demo=1`. The local counter is explicitly labelled as downloads in the current browser. It is not a public popularity metric.
+The default build targets the total public GitHub PAK count; until an actual repository is configured it shows an unavailable statistic rather than a local substitute. Explicit local developer preview uses `VITE_PREVIEW_MODE=true` or `?demo=1`. The local counter is only an explicit development-mode aid, never a public popularity metric.
 
 ## Production build
 
@@ -55,8 +53,8 @@ npm run test:browser
 npm run verify:all
 ```
 
-- Node tests cover canonical content, motion configurations, exact asset matching, invalid payloads, request-state transitions, corrupted storage and original PAK hashes.
-- Playwright uses system Chrome. It checks all three motions at 1440, 390 and 320 px, real entrance animations, final reduced-motion states, actual local PAK download, persisted local count, denied-storage getter/method handling, Blob-trigger ordering, a 404 download, distinct settled layouts, replay, GitHub fixture/failure handlers and project-subpath assets.
+- Node tests cover canonical content, the final static presentation, exact asset matching, invalid payloads, request-state transitions, corrupted storage and original PAK hashes.
+- Playwright uses system Chrome locally and bundled Chromium in CI. It checks the final static composition at 1494, 1440, 447, 390, 320 and 223 px, actual inline text bounds, absence of hero motion and preview controls, reduced-motion presentation, actual local PAK download, persistence, denied-storage getter/method handling, Blob-trigger ordering, download lock behavior, a 404 download, GitHub fixture/failure handlers and project-subpath assets.
 - `npm run test:browser` makes an isolated test build with `VITE_GITHUB_OWNER=cronos-test`, `VITE_GITHUB_REPO=cronos-test-lazarus` and `VITE_PREVIEW_MODE=false`. Those values are fictitious and no real repository with that name is called. Intercepted fixture/failure responses validate the production branch. Tests never add unrelated documentation assets to the PAK download count.
 
 The accepted PAK from the preserved current translation is byte-identical to `public/downloads/Cronos-Windows_P.pak`:
@@ -71,12 +69,11 @@ The source game and installed PAKs are outside this project and are not modified
 - `src/siteConfig.js`: preview modes and owner/repo configuration.
 - `src/downloads.js`: release URLs, exact asset counts and guarded local storage.
 - `src/hooks/`: request state and local download checks.
-- `src/components/`: accessible header, animated hero, download and installation.
-- `src/motion/variants.js`: `quietFade`, `portalApproach`, `signalReveal`.
+- `src/components/`: accessible header, static hero, download and installation.
 - `public/`: local PAK, compressed WebP, local fonts and upstream font OFL.
 
 The app has no visible AI/model/token commentary and no `LOKALIZACE / DLC` eyebrow. Kubinx attribution is only in the lower installation section, not in the hero.
 
 ## Publication boundary
 
-After reviewing the three final choices, provide the real GitHub owner, repository and Release inputs separately. Any push, remote creation, release or public deployment requires a fresh explicit approval. Do not present these local tests as a live GitHub load test, a public launch or a tested in-game translation.
+The user explicitly approved repository creation, source publication, release of the preserved PAK and deployment through GitHub Pages. Further production pushes publish the selected static site through the included verified workflow. The game itself and DLC runtime are not used as verification. Public GitHub asset counts are read from Release and are not instantaneous: GitHub can batch counter updates for several minutes (independently observed examples are around ten minutes). Page and asset downloads do not constitute unique-visitor or installed-game statistics.

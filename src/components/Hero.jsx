@@ -1,20 +1,10 @@
-import { motion, useReducedMotion } from 'motion/react';
 import { CONTENT } from '../content.js';
 import { SITE_CONFIG } from '../siteConfig.js';
 import { useDownloadCount } from '../hooks/useDownloadCount.js';
-import { MOTION_VARIANTS, getMotionProps } from '../motion/variants.js';
 import DownloadCounter from './DownloadCounter.jsx';
 import DownloadLink from './DownloadLink.jsx';
 
-const MOTION_NAMES = {
-  quiet: 'quietFade',
-  portal: 'portalApproach',
-  signal: 'signalReveal',
-};
-
-export default function Hero({ motionMode, replayKey = 0 }) {
-  const reducedMotion = useReducedMotion();
-  const composition = MOTION_VARIANTS[MOTION_NAMES[motionMode]];
+export default function Hero() {
   const downloads = useDownloadCount(SITE_CONFIG);
 
   return (
@@ -23,37 +13,19 @@ export default function Hero({ motionMode, replayKey = 0 }) {
         <a className="site-header__brand" href="#main">CRONOS<span>LAZARUS / ČESKY</span></a>
         <a className="site-header__install" href="#instalace">Instalace</a>
       </header>
-      <section className={`hero hero--${motionMode}`} aria-labelledby="hero-title">
-        <motion.img
-          key={`${motionMode}-${replayKey}-scene`}
+      <section className="hero" aria-labelledby="hero-title">
+        <img
           className="hero__scene"
           src="./media/lazarus-rift.webp"
           alt="Zasněžená průmyslová krajina pod časovou anomálií"
-          {...getMotionProps(composition.scene, reducedMotion)}
         />
         <div className="hero__shade" aria-hidden="true" />
         <div className="hero__copy">
           <div className="hero__title-mask">
-            <motion.h1
-              key={`${motionMode}-${replayKey}-title`}
-              id="hero-title"
-              {...getMotionProps(composition.title, reducedMotion)}
-            >
-              {CONTENT.title}
-            </motion.h1>
+            <h1 id="hero-title">{CONTENT.title}</h1>
           </div>
-          <motion.div
-            key={`${motionMode}-${replayKey}-line`}
-            className="hero__line"
-            aria-hidden="true"
-            {...getMotionProps(composition.line, reducedMotion)}
-          />
-          <motion.div
-            className="hero__details"
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.22, ease: [0.23, 1, 0.32, 1] }}
-          >
+          <div className="hero__line" aria-hidden="true" />
+          <div className="hero__details">
             <h2>{CONTENT.subtitle}</h2>
             <p>{CONTENT.description}</p>
             <DownloadLink
@@ -61,7 +33,7 @@ export default function Hero({ motionMode, replayKey = 0 }) {
               isDemo={downloads.isDemo}
               onRegisteredDownload={downloads.refresh}
             />
-          </motion.div>
+          </div>
         </div>
         <div className="hero__facts" aria-label="Rozsah překladu">
           {CONTENT.facts.map((fact) => (

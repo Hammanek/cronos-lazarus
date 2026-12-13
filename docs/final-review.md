@@ -1,55 +1,41 @@
-# Lazarus Pages — finální technický a vizuální záznam
+# Cronos: Lazarus — final static-page handoff
 
-**Nebylo publikováno. `GITHUB_PUBLICATION_NOT_RUN`. `GAME_RUNTIME_NOT_RUN`.**
+## Current selected presentation
 
-## User-requested visual revision
+The user's selected presentation is one **static** hero. The animation-preview panel, replay controls, Framer Motion runtime and all hero-motion components were removed at the user's explicit request. The selected composition keeps the original local Michroma fonts and `lazarus-rift.webp` artwork. It is not official game artwork, though the obsolete visible review note was removed as requested.
 
-The first preview used one final layout with only subtle motion differences. The user correctly rejected that comparison; a real browser probe confirmed the switches executed animations while their settled composition stayed visually the same. The approved 2026-12-13 revision is documented in `docs/superpowers/specs/2026-12-13-distinct-motion-designs-design.md`.
+The old `148px var(--edge) 230px` hero padding and 880px maximum copy width no longer constrain the final hero. Its block fills the available width with a separate, smaller vertical padding and content-aware heading sizing. There are no image/title entrance animations to affect layout measurement. Mobile continues to place the description and recorded figures into natural document flow.
 
-All three current choices retain the approved Michroma/dark Lazarus direction but have different final compositions:
+The only visible game name is **Cronos: Lazarus**. “The New Dawn” was removed from current UI and metadata. The browser title is `Cronos: Lazarus čeština | Ke stažení`; the readable subtitle, useful Czech description, social metadata and canonical/sitemap generation deliberately target real search intent without promising a Google position.
 
-1. **Tichá anomálie:** left-aligned title, restrained image and compact subtitle block. The title rises out of its mask.
-2. **Průchod portálem:** much larger centered title and content, brighter central scene and a noticeable 1.26-to-1 spatial approach.
-3. **Signál:** split-screen layout, contained landscape panel on the left, text on the right, technical borders and counters. The title reveals while entering from the right.
+No separate hero runtime hides text for reduced-motion users. Chrome checks exercise normal and reduced-motion display at 1494, 1440, 447, 390, 320 and 223px, including actual inline glyph bounds (not only element bounds).
 
-The preview switcher's **Přehrát animaci znovu** replays even the already-selected composition. Each title/image/line uses a motion-and-replay-specific key; the download hook is not remounted, and switching or replaying does not add a local download. The maximum motion configuration is 1.4 seconds; all are one-time transitions. Reduced-motion mode uses the readable final layout without animation. Mobile layouts stack and reflow rather than copy desktop positions.
+## Publication actually performed with explicit user authorization
 
-Screenshot review at 1440/390/320 covers all three choices. Browser geometry checks explicitly distinguish centered portal and right-aligned signal and check the contained scene; test screenshots use the clearly documented **fictional API fixture count 137**, not a real repository measurement.
+- Repository: https://github.com/Hammanek/cronos-lazarus — public, with code on `main`. Remote commit matching was verified after the first push.
+- Pages endpoint: https://hammanek.github.io/cronos-lazarus/ — HTTPS and generated absolute canonical, social image and sitemap URLs verified through public HTTP. `robots.txt` and `sitemap.xml` were also retrieved successfully.
+- Release: https://github.com/Hammanek/cronos-lazarus/releases/tag/v1.0.0 — actual `Cronos-Windows_P.pak`, exactly 1,171,165 bytes.
+- GitHub-provided asset digest: `sha256:ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c`.
+- The real public site's download link opened a real GitHub PAK download; the received file's SHA-256 was independently computed and matched the preserved package exactly.
+- The first Pages workflow failed on a source-PNG path that existed only on the authoring workstation. It was diagnosed from the actual failed log and corrected without weakening validation of the deployed WebP. Run 49140585516 subsequently passed the CI build and Pages deployment: 39 Node tests at that revision, 38 passes plus one explicitly reported original-game-file skip, and 18 passing browser tests.
+- This static revision received a separate local browser gate before its public push. Its subsequent workflow URL and final public screenshot/runtime checks are tracked in ignored deployment evidence rather than inferred from a previous deployment.
 
-## Review fixes
+## Download counting and measurement limits
 
-Independent review of `b02b567` found two Important local-storage/download findings. They have been corrected, with failing-then-passing Node and browser tests:
+Production displays the real `download_count` of the exact PAK asset from the public latest GitHub Release, using an anonymous `Accept: application/vnd.github+json` request and no embedded token. There is no locally invented “total” counter. An explicit `?demo=1` development-only mode is distinguished from public production and is never the default public statistic.
 
-- Reading the `window.localStorage` property itself is now protected. Missing, denied, malformed or throwing storage no longer crashes the page or click action. A successful real download with unavailable persistence displays **Lokální počet stažení nelze v tomto prohlížeči uložit**, not a fabricated zero/NaN. Corrupted but readable data still safely resets to zero.
-- The Blob anchor must execute before a local download is persisted. A throwing trigger no longer leaves a phantom count. The click handler has error cleanup, and repeated busy clicks cannot launch unintended duplicate transfers.
-- `unconfigured` now says the counter is unavailable, while temporary API failures retain the temporary wording.
+Immediately before the real browser download this public API returned 0. A bounded 30-second follow-up continued to return zero; a subsequent API read had `Cache-Control: public, max-age=60, s-maxage=60`. Do not interpret that single polling attempt as proof of live incrementing. GitHub documents asset-specific counts, not unique users, completed downloads or installed games. Independent empirical GitHub experiments also document that these statistics can be updated in a batch rather than instantly. A later positive API delta must be taken from the server, not asserted from local click state.
 
-No backend stores or invents unique visitors. Public production still reads only the exact PAK asset's `download_count` from the latest configured public GitHub Release without embedding a token.
+## Constraints retained
 
-## Evidence
+- No game file or original PAK has been modified. Local original-game hash checks run only when those source files exist; CI reports their absence explicitly rather than pretending to test them. The packaged artifact/manifest hash is always checked.
+- `GAME_RUNTIME_NOT_RUN`: gameplay and DLC runtime behavior are outside this web verification.
+- Source PNG comparisons run only when that authoring-only source exists; the WebP size and runtime dimensions are still verified in CI. Source game files were not added to the public repository.
+- The local illustrative image and upstream font OFL are retained. No official-artwork ownership claim is made.
+- Derivative translation licensing/permission is not declared solved; original attribution is kept without inventing a license.
+- Actions request only `contents: read`, `pages: write`, `id-token: write`. No Personal Access Token is embedded in the site or build scripts. Existing GitHub action Node-runtime deprecation warnings do not negate the actual successful deployment but remain maintenance work.
+- Google indexing/ranking, Search Console production metrics, cross-browser frame budgets, physical-device rendering and full WCAG/assistive-technology certification are not claimed.
 
-The independent revision review confirmed the original fixes and visually distinct designs, but found one Important replay/remount boundary. `DownloadLink` now stays mounted: only the title, scenery and line have replay keys. A deferred browser request validates that replay retains busy/error state and cannot create a duplicate PAK transfer. The supplied-site image was downloaded by explicit request, then removed when the user reversed that decision; the original illustrative `lazarus-rift.webp` remains in use. The user's selected quiet mobile layout now uses natural document flow for `.hero__copy`/`.hero__facts`, rather than 316px bottom padding plus overlapping absolute facts, and permits further heading shrink at narrow/zoomed viewports.
+## Outstanding minor maintenance notes
 
-Final requested SEO update: document title `Cronos: Lazarus čeština | Ke stažení`,, visible `Čeština pro Cronos: Lazarus`, plain Czech game description, index/follow, local image alt and Open/Twitter basics. Canonical, absolute social image and sitemap URLs are emitted only when a genuine `VITE_SITE_URL` is configured; a default build does not invent a domain. Public ranking/indexing remains untested and is not promised.
-
-Follow-up at the user's reported desktop width (1494px, DPR 1.25) measured 109.765625px of inline heading glyphs beyond the title mask. Quiet's heading now sizes against its content box (container query) rather than viewport width; the failing-then-passing browser assertion includes actual inline bounds, not only the h1 box. The corrected title uses only **Cronos: Lazarus** (no “The New Dawn” in current UI/metadata). Default statistics now target total public GitHub PAK downloads and honestly show unavailable without real owner/repository, rather than implying a local browser count is global. A live total remains blocked on user-supplied repository information and a real Release.
-
-Fresh complete gate after all changes: **37 Node tests + 18 Playwright tests PASS** via `npm run verify:all`. The selected default preview was rebuilt without a fabricated GitHub repository or site URL and served HTTP 200. The busy-link test forces a click on the explicitly busy control to distinguish application locking from Playwright actionability. Minor deferred items are limited to exceptional Blob resource cleanup and additional reduced-motion/rapid-replay coverage; no further Critical/Important issue was found in the independent revision review. Coverage includes three screenshot/layout families, actual Framer Motion starts/completions, replay identity, reduced motion before/after switching, exact asset count, API errors, unchanged counters on replay, actual PAK download/persistence, denied browser storage, original PAK hashes and project-subpath assets. Latest uncommitted-artifact review status is separate in `docs/test-report.json`; final independent review is requested on committed sources.
-
-Vite deliberately reports that the relative `./fonts.css` public link resolves at runtime. Built output and browser requests verify the file, fonts, image, and local PAK both at root and under a project subpath.
-
-The local illustrative scene remains 73,674 bytes with upstream/local font license material. The retained PAK is byte-identical to its preserved source: SHA-256 `ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c`.
-
-## Repository handoff after user authorization
-
-The authenticated account is `Hammanek`. The user explicitly requested repository creation. Empty public `https://github.com/Hammanek/cronos-lazarus` was created through GitHub CLI and read back (`visibility: PUBLIC`, `isEmpty: true`). This is not source publication: no code, PAK or site was pushed, no Release exists and the total asset count remains unavailable until a separately approved Release/deployment is completed.
-
-## Limits and handoff
-
-- The public repository now exists and is explicitly empty, as documented above. No real Release exists yet. The test repository in browser fixtures remains fictitious and intercepted, so a genuine PAK download count is not proven.
-- Permission/license questions about the original derived translation are not declared solved; attribution is retained without inventing an upstream license.
-- The illustrative landscape is not official game artwork. Game and DLC runtime has not been launched.
-- Browser acceptance targets system Chrome; other browser engines have not been tested.
-- Final user choice remains open between the three demonstrably different options; no publication is performed.
-
-Production configuration and deployment steps are in `README.md`. Real publication requires fresh user approval and actual release inputs.
+The exceptional DOM-trigger failure path in `triggerBlobDownload` could improve anchor/object-URL cleanup. This does not affect the proven count-before-trigger boundary. Any motion-specific coverage gaps from earlier designs are obsolete: the final hero has no animation runtime at all.

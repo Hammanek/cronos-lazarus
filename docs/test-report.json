@@ -1,81 +1,63 @@
 {
-  "status": "local_acceptance_proven_not_published",
-  "scope": "Three visibly distinct Lazarus layouts with finite Framer Motion entrances, manual replay and resilient download counters; local acceptance only",
-  "unit_tests": { "command": "npm test", "passed": 37, "failed": 0 },
+  "status": "static_revision_verified_locally_pending_public_deploy",
+  "scope": "Final single static Cronos: Lazarus download page. Earlier three-motion variants and controls were deliberately removed by user request.",
+  "unit_tests": { "command": "npm test", "passed": 36, "failed": 0, "skipped": 0 },
   "browser_tests": {
     "command": "npm run test:browser",
-    "passed": 18,
+    "passed": 11,
     "failed": 0,
-    "system_browser": "Chrome via Playwright",
-    "variants": ["quiet", "portal", "signal"],
+    "system_browser": "Chrome via Playwright locally; bundled Chromium in CI",
+    "variants": ["selected static quiet only"],
     "widths": [1494, 1440, 447, 390, 320, 223],
-    "distinct_final_layouts_checked": true,
-    "actual_animation_and_replay_checked": true,
-    "actual_inline_text_bounds_checked_at_reported_1494_width": true,
-    "reduced_motion_final_state_checked": true,
-    "local_pak_download_and_persisted_count_checked": true,
-    "storage_getter_denied_checked_in_browser": true,
-    "local_missing_download_does_not_increment_checked": true,
-    "blob_trigger_happens_before_persistence_checked": true,
-    "public_github_success_and_failures_mocked": true,
-    "project_subpath_assets_checked": true
-  },
-  "full_gate": {
-    "command": "npm run verify:all",
-    "result": "PASS",
-    "proof": "Fresh full gate after exact-name correction, public-by-default statistics and measured quiet-heading repair at 1494px: 37 Node tests and 18 Playwright tests passed. The default preview was rebuilt separately."
+    "preview_switcher_absent": true,
+    "hero_animations_absent": true,
+    "framer_motion_dependency_removed": true,
+    "unwanted_visible_image_note_absent": true,
+    "actual_inline_text_bounds_checked": true,
+    "no_horizontal_overflow_at_tested_viewports": true,
+    "local_demo_download_and_storage_boundaries_checked": true,
+    "public_github_totals_mocked_separately": true,
+    "project_subpath_assets_and_package_checked": true
   },
   "artifact": {
     "name": "Cronos-Windows_P.pak",
+    "bytes": 1171165,
     "sha256": "ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c",
     "byte_identical_to_preserved_backup": true,
     "local_webp_bytes": 73674,
-    "local_font_license": "upstream SIL OFL included in public/fonts/Michroma/OFL.txt"
+    "game_files_modified": false
   },
-  "installed_game_paks": {
-    "main": "c544efd624f04769b0dad715749738c6435600bff73f450f7e35731f6921cb67",
-    "current_czech": "ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c",
-    "unchanged_from_recorded_hashes": true
+  "already_published_foundation": {
+    "repository": "https://github.com/Hammanek/cronos-lazarus",
+    "pages_url": "https://hammanek.github.io/cronos-lazarus/",
+    "release": "https://github.com/Hammanek/cronos-lazarus/releases/tag/v1.0.0",
+    "first_pages_configuration_public_and_https_verified": true,
+    "successful_previous_deployment_run": "https://github.com/Hammanek/cronos-lazarus/actions/runs/49140585516",
+    "previous_ci_node_result": "39 total, 38 passed, 1 explicit external-game-file skip",
+    "previous_ci_browser_result": "18 passed",
+    "later_static_revision_pending_this_deploy": true
   },
-  "build": {
-    "format": "static GitHub Pages output",
-    "directory": "dist",
-    "runtime_backend_required": false,
-    "relative_project_subpaths_verified": true,
-    "known_warning": "The relative public fonts.css intentionally resolves at runtime; built output and root/project-subpath browser requests have passed."
+  "public_asset_download": {
+    "actual_public_download_completed": true,
+    "received_file_sha_matches_preserved_package": true,
+    "api_asset_digest_matches": true,
+    "api_count_immediately_before_checked_download": 0,
+    "count_increase_within_first_30_seconds_observed": false,
+    "github_some_counters_may_be_batched": true,
+    "browser_download_does_not_fabricate_global_count": true
   },
-  "public_mode": {
-    "method": "latest GitHub Release exact PAK asset download_count",
-    "live_repository_tested": false,
-    "actual_owner_repository_created_empty": "https://github.com/Hammanek/cronos-lazarus",
-    "repository_visibility_verified_public": true,
-    "repository_emptiness_verified": true,
-    "code_pak_release_not_uploaded": true,
-    "test_repository_is_fictional_and_intercepted": true,
-    "missing_or_invalid_configuration_does_not_fabricate_zero": true,
-    "unavailable_persistence_does_not_fabricate_zero": true,
-    "screenshot_count_137_is_test_fixture_not_public_usage": true
+  "screenshots": {
+    "path": ".superpowers/sdd/2026-12-13-distinct-motion-designs/browser/static-final/",
+    "count_137_is_only_fictional_test_fixture": true,
+    "not_live_usage": true
   },
   "external_boundaries": {
-    "GITHUB_PUBLICATION_NOT_RUN": true,
-    "github_empty_repository_created_by_explicit_user_request": true,
-    "github_code_push_not_run": true,
-    "github_pak_release_not_run": true,
+    "GITHUB_PUBLICATION_NOT_RUN": false,
+    "GITHUB_CODE_PUSH_NOT_RUN": false,
+    "GITHUB_PAK_RELEASE_NOT_RUN": false,
     "GAME_RUNTIME_NOT_RUN": true,
-    "no_game_pak_modification_or_runtime_launch_performed": true
+    "google_indexing_or_ranking_not_claimed": true,
+    "no_pat_embedded": true
   },
-  "independent_code_review": "COMPLETED: distinct layouts and original storage fixes accepted; one Important replay/remount issue was fixed and retested with a deferred request. Two minor coverage/resource-cleanup notes remain explicitly deferred.",
-  "seo": {
-    "visible_title_and_game_name_checked": true,
-    "title_description_robots_local_image_checked": true,
-    "absolute_site_url_required_for_canonical_social_and_sitemap": true,
-    "production_domain_not_fabricated": true,
-    "google_indexing_or_ranking_not_tested_or_promised": true
-  },
-  "final_comparison_urls": [
-    "http://127.0.0.1:4173/?demo=1&motion=quiet",
-    "http://127.0.0.1:4173/?demo=1&motion=portal",
-    "http://127.0.0.1:4173/?demo=1&motion=signal"
-  ],
-  "screenshots": ".superpowers/sdd/2026-12-13-distinct-motion-designs/browser/final/"
+  "note": "Final public acceptance of the static revision is performed after its deployment, not inferred from a previous version's successful run."
 }

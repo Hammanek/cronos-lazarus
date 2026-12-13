@@ -14,7 +14,6 @@ export default function Installation() {
           ))}
         </ol>
         <p className="installation__attribution">{CONTENT.attribution}</p>
-        <p className="installation__visual-note">Ilustrativní filmové pozadí. Hra ani DLC nebyly spuštěny.</p>
       </div>
     </section>
   );
