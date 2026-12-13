@@ -15,10 +15,14 @@ async function hashFile(path) {
   return hash.digest('hex');
 }
 
-test('the original local scene stays compressed without rescaling', async () => {
+test('the original local scene stays compressed without rescaling', async (t) => {
   const path = local('public', 'media', 'lazarus-rift.webp');
   const source = 'C:\\Users\\Jirka\\AppData\\Local\\Temp\\opencode\\Cronos-github-visuals\\.superpowers\\brainstorm\\824-1797172438\\content\\lazarus-return-clean-local.png';
-  assert.equal(statSync(path).size < statSync(source).size / 2, true);
+  if (existsSync(source)) {
+    assert.equal(statSync(path).size < statSync(source).size / 2, true);
+  } else {
+    t.diagnostic('The optional source PNG remains on the authoring workstation; the deployed WebP is checked independently.');
+  }
   assert.equal(statSync(path).size < 500_000, true);
 });
 
