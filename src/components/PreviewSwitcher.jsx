@@ -1,10 +1,12 @@
+import { CONTENT } from '../content.js';
+
 const OPTIONS = [
   ['quiet', 'Tichá anomálie'],
   ['portal', 'Průchod portálem'],
   ['signal', 'Signál'],
 ];
 
-export default function PreviewSwitcher({ selected, onSelect }) {
+export default function PreviewSwitcher({ selected, onSelect, onReplay }) {
   return (
     <nav className="preview-switcher" aria-label="Varianty animace">
       <span>Varianta animace:</span>
@@ -20,6 +22,9 @@ export default function PreviewSwitcher({ selected, onSelect }) {
           </button>
         ))}
       </div>
+      <button className="preview-switcher__replay" type="button" onClick={onReplay}>
+        <small aria-hidden="true">↻</small> {CONTENT.replayLabel}
+      </button>
     </nav>
   );
 }

@@ -83,6 +83,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .download-counter__value { margin-bottom: 5px; color: #d3e4da; font-size: 24px; font-weight: 600; line-height: 1.2; }
 .download-counter__unavailable { max-width: 250px; margin: 0 0 0 auto; color: #a8bab2; font-size: 13px; }
 
+.preview-switcher__replay { flex: none; border-color: #75998b !important; }
+.preview-switcher__replay small { display: inline; }
+
+/* The final composition, not only its entrance, distinguishes each preview. */
+.hero--portal .hero__copy { width: min(1160px, 100%); margin: auto; text-align: center; }
+.hero--portal h1 { font-size: clamp(54px, 8.8vw, 136px); letter-spacing: .08em; }
+.hero--portal .hero__line { width: 176px; margin-left: auto; margin-right: auto; transform-origin: center; }
+.hero--portal .hero__details > p { margin: auto; }
+.hero--portal .hero__scene { filter: brightness(.76) saturate(.68) contrast(1.2); object-position: center 43%; }
+.hero--portal .hero__shade { background: radial-gradient(ellipse at 50% 36%, #0b222016 8%, #030b0e7d 57%), linear-gradient(0deg, #030a0efc 0%, transparent 53%); }
+.hero--portal h2 { font-size: clamp(17px, 1.6vw, 24px); letter-spacing: .13em; }
+.hero--signal .hero__copy { width: 62%; margin-left: 38%; padding: 148px var(--edge) 250px 30px; text-align: left; }
+.hero--signal h1 { font-size: clamp(38px, 5.8vw, 88px); letter-spacing: .035em; }
+.hero--signal .hero__scene { clip-path: inset(15% 45% 23% 5%); filter: brightness(.77) saturate(.48) contrast(1.16); object-position: 18% center; }
+.hero--signal .hero__shade { background: linear-gradient(90deg, #030b0e5c 24%, #030b0ebf 61%, #030b0ef5 100%), linear-gradient(0deg, #030a0efc, transparent 45%); }
+.hero--signal .hero__details { max-width: 510px; padding-left: 26px; border-left: 2px solid var(--accent); }
+.hero--signal .hero__line { width: 100%; height: 2px; margin-top: 36px; transform-origin: left; }
+.hero--signal .hero-fact { padding: 9px 14px; border: 1px solid #75998b44; }
+.hero--quiet .hero__copy { max-width: 880px; }
+
 .installation { padding: 64px var(--edge) 32px; background: #091215; border-top: 1px solid #bbd4c42c; }
 .installation__inner { max-width: 1180px; margin: auto; }
 .installation h2 { font-size: 30px; letter-spacing: -.025em; font-weight: 600; }
@@ -112,6 +132,7 @@ a:active, button:active { transform: translateY(1px); }
   .preview-switcher { flex-wrap: wrap; gap: 10px; }
   .preview-switcher__buttons { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .preview-switcher button { padding: 8px 6px; }
+  .preview-switcher__replay { width: 100%; margin-left: auto; }
   .hero__copy { width: 82%; }
   .hero__facts { gap: 26px; }
   .hero h1 { font-size: 80px; }
@@ -144,6 +165,15 @@ a:active, button:active { transform: translateY(1px); }
   .download-counter__value { font-size: 20px; }
   .installation__steps { grid-template-columns: 1fr; gap: 24px; }
   .installation__steps p { font-size: 16px; }
+  .hero--portal .hero__copy { padding: 154px var(--edge) 316px; }
+  .hero--portal h1 { font-size: clamp(30px, 9vw, 53px); }
+  .hero--portal h2 { font-size: 19px; }
+  .hero--portal .hero__line { width: 96px; }
+  .hero--signal .hero__copy { width: 100%; margin-left: 0; padding: 182px var(--edge) 316px; }
+  .hero--signal h1 { font-size: clamp(29px, 8.2vw, 48px); }
+  .hero--signal .hero__scene { clip-path: inset(0 0 62% 0); object-position: 55% center; }
+  .hero--signal .hero__shade { background: linear-gradient(0deg, #030a0efc 16%, #030b0eee 55%, #02090d44 100%); }
+  .hero--signal .hero__details { padding-left: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

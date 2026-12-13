@@ -12,7 +12,7 @@ const MOTION_NAMES = {
   signal: 'signalReveal',
 };
 
-export default function Hero({ motionMode }) {
+export default function Hero({ motionMode, replayKey = 0 }) {
   const reducedMotion = useReducedMotion();
   const composition = MOTION_VARIANTS[MOTION_NAMES[motionMode]];
   const downloads = useDownloadCount(SITE_CONFIG);
@@ -26,7 +26,7 @@ export default function Hero({ motionMode }) {
       </header>
       <section className={`hero hero--${motionMode}`} aria-labelledby="hero-title">
         <motion.img
-          key={`${motionMode}-scene`}
+          key={`${motionMode}-${replayKey}-scene`}
           className="hero__scene"
           src="./media/lazarus-rift.webp"
           alt="Zasněžená průmyslová krajina pod časovou anomálií"
@@ -36,7 +36,7 @@ export default function Hero({ motionMode }) {
         <div className="hero__copy">
           <div className="hero__title-mask">
             <motion.h1
-              key={`${motionMode}-title`}
+              key={`${motionMode}-${replayKey}-title`}
               id="hero-title"
               {...textMotion}
             >
@@ -44,13 +44,13 @@ export default function Hero({ motionMode }) {
             </motion.h1>
           </div>
           <motion.div
-            key={`${motionMode}-line`}
+            key={`${motionMode}-${replayKey}-line`}
             className="hero__line"
             aria-hidden="true"
             {...getMotionProps(composition.line, reducedMotion)}
           />
           <motion.div
-            key={`${motionMode}-description`}
+            key={`${motionMode}-${replayKey}-description`}
             className="hero__details"
             initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

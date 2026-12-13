@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { fetchGithubDownloads, readLocalCount } from '../downloads.js';
+import { fetchGithubDownloads, getLocalStorage, readLocalCount } from '../downloads.js';
 
 const idle = { status: 'ready', count: null, requestId: 0 };
 
@@ -12,18 +12,19 @@ export function applyDownloadResult(state, requestId, result) {
   return { status: result.status, count: result.count, requestId: 0 };
 }
 
-export function useDownloadCount(config, { fetcher = fetch, storage = window.localStorage, demo } = {}) {
+export function useDownloadCount(config, { fetcher = fetch, storage, demo } = {}) {
   const [state, setState] = useState(idle);
   const latestRequest = useRef(0);
   const currentDemo = demo ?? (
     config.preview || new URLSearchParams(window.location.search).get('demo') === '1'
   );
-  const refresh = (next) => setState({ status: 'ready', count: next, requestId: 0 });
+  const localStorage = storage ?? getLocalStorage();
+  const refresh = (next) => setState({ status: next === null ? 'unavailable' : 'ready', count: next, requestId: 0 });
 
   useEffect(() => {
     if (currentDemo) {
       latestRequest.current += 1;
-      refresh(readLocalCount(storage));
+      refresh(readLocalCount(localStorage));
       return undefined;
     }
 
@@ -51,7 +52,7 @@ export function useDownloadCount(config, { fetcher = fetch, storage = window.loc
       latestRequest.current += 1;
       controller.abort();
     };
-  }, [config.github?.owner, config.github?.repo, config.pakAssetName, currentDemo, fetcher, storage]);
+  }, [config.github?.owner, config.github?.repo, config.pakAssetName, currentDemo, fetcher, localStorage]);
 
   return { status: state.status, count: state.count, isDemo: currentDemo, refresh };
 }

@@ -1,6 +1,6 @@
 # LAZARUS — čeština pro rozšíření
 
-Three final Michroma designs for a static community translation download page for **Cronos: The New Dawn / Lazarus**. Built with React, Vite and Framer Motion. No runtime backend is required.
+Three distinct Michroma layouts for a static community translation download page for **Cronos: The New Dawn / Lazarus**: left-aligned minimalist, centered cinematic portal and split-screen signal. Built with React, Vite and Framer Motion. No runtime backend is required.
 
 ## Local preview
 
@@ -18,7 +18,7 @@ Open `http://127.0.0.1:4173/`.
 - **Průchod portálem:** `http://127.0.0.1:4173/?motion=portal`
 - **Signál:** `http://127.0.0.1:4173/?motion=signal`
 
-The switcher changes only the Framer Motion composition and does not reset downloads. Default local preview explicitly uses the bundled PAK. A query `?demo=1` also forces the preview download path. The local counter is explicitly labelled as downloads in the current browser. It is not a public popularity metric.
+The switcher changes both the final composition and Framer Motion entrance without resetting downloads. **Přehrát animaci znovu** replays the current variant without reloading or incrementing the counter. Reduced-motion preferences show the readable final composition immediately. Default local preview explicitly uses the bundled PAK. A query `?demo=1` also forces the preview download path. The local counter is explicitly labelled as downloads in the current browser. It is not a public popularity metric.
 
 ## Production build
 
@@ -49,7 +49,7 @@ npm run verify:all
 ```
 
 - Node tests cover canonical content, motion configurations, exact asset matching, invalid payloads, request-state transitions, corrupted storage and original PAK hashes.
-- Playwright uses system Chrome. It checks all three motions at 1440, 390 and 320 px, real entrance animations, final reduced-motion states, actual local PAK download, persisted local count, a 404 download, GitHub fixture/failure handlers and project-subpath assets.
+- Playwright uses system Chrome. It checks all three motions at 1440, 390 and 320 px, real entrance animations, final reduced-motion states, actual local PAK download, persisted local count, denied-storage getter/method handling, Blob-trigger ordering, a 404 download, distinct settled layouts, replay, GitHub fixture/failure handlers and project-subpath assets.
 - `npm run test:browser` makes an isolated test build with `VITE_GITHUB_OWNER=cronos-test`, `VITE_GITHUB_REPO=cronos-test-lazarus` and `VITE_PREVIEW_MODE=false`. Those values are fictitious and no real repository with that name is called. Intercepted fixture/failure responses validate the production branch. Tests never add unrelated documentation assets to the PAK download count.
 
 The accepted PAK from the preserved current translation is byte-identical to `public/downloads/Cronos-Windows_P.pak`:

@@ -1,0 +1,66 @@
+{
+  "status": "acceptance_proven_pending_independent_review",
+  "scope": "Three visibly distinct Lazarus layouts with finite Framer Motion entrances, manual replay and resilient download counters; local acceptance only",
+  "unit_tests": { "command": "npm test", "passed": 34, "failed": 0 },
+  "browser_tests": {
+    "command": "npm run test:browser",
+    "passed": 15,
+    "failed": 0,
+    "system_browser": "Chrome via Playwright",
+    "variants": ["quiet", "portal", "signal"],
+    "widths": [1440, 390, 320],
+    "distinct_final_layouts_checked": true,
+    "actual_animation_and_replay_checked": true,
+    "reduced_motion_final_state_checked": true,
+    "local_pak_download_and_persisted_count_checked": true,
+    "storage_getter_denied_checked_in_browser": true,
+    "local_missing_download_does_not_increment_checked": true,
+    "blob_trigger_happens_before_persistence_checked": true,
+    "public_github_success_and_failures_mocked": true,
+    "project_subpath_assets_checked": true
+  },
+  "full_gate": {
+    "command": "npm run verify:all",
+    "result": "PASS",
+    "proof": "Executed after all three-layout/replay and storage fixes: 34 Node tests and 15 Playwright tests passed. Latest revision's screenshot output directory was corrected after this gate and must be regenerated."
+  },
+  "artifact": {
+    "name": "Cronos-Windows_P.pak",
+    "sha256": "ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c",
+    "byte_identical_to_preserved_backup": true,
+    "local_webp_bytes": 73674,
+    "local_font_license": "upstream SIL OFL included in public/fonts/Michroma/OFL.txt"
+  },
+  "installed_game_paks": {
+    "main": "c544efd624f04769b0dad715749738c6435600bff73f450f7e35731f6921cb67",
+    "current_czech": "ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c",
+    "unchanged_from_recorded_hashes": true
+  },
+  "build": {
+    "format": "static GitHub Pages output",
+    "directory": "dist",
+    "runtime_backend_required": false,
+    "relative_project_subpaths_verified": true,
+    "known_warning": "The relative public fonts.css intentionally resolves at runtime; built output and root/project-subpath browser requests have passed."
+  },
+  "public_mode": {
+    "method": "latest GitHub Release exact PAK asset download_count",
+    "live_repository_tested": false,
+    "test_repository_is_fictional_and_intercepted": true,
+    "missing_or_invalid_configuration_does_not_fabricate_zero": true,
+    "unavailable_persistence_does_not_fabricate_zero": true,
+    "screenshot_count_137_is_test_fixture_not_public_usage": true
+  },
+  "external_boundaries": {
+    "GITHUB_PUBLICATION_NOT_RUN": true,
+    "GAME_RUNTIME_NOT_RUN": true,
+    "no_game_pak_modification_or_runtime_launch_performed": true
+  },
+  "independent_code_review": "PENDING on corrected three-layout implementation",
+  "final_comparison_urls": [
+    "http://127.0.0.1:4173/?demo=1&motion=quiet",
+    "http://127.0.0.1:4173/?demo=1&motion=portal",
+    "http://127.0.0.1:4173/?demo=1&motion=signal"
+  ],
+  "screenshots": ".superpowers/sdd/2026-12-13-distinct-motion-designs/browser/final/"
+}

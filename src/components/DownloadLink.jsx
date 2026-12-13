@@ -24,10 +24,15 @@ export default function DownloadLink({ config, isDemo, onRegisteredDownload, cla
     event.preventDefault();
     setDownloading(true);
     setFailed(false);
-    const result = await startLocalDownload({ url, assetName: config.pakAssetName });
-    if (result.ok) onRegisteredDownload(result.count);
-    else setFailed(true);
-    setDownloading(false);
+    try {
+      const result = await startLocalDownload({ url, assetName: config.pakAssetName });
+      if (result.ok) onRegisteredDownload(result.count);
+      else setFailed(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setDownloading(false);
+    }
   };
 
   return (

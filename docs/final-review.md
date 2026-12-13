@@ -1,46 +1,45 @@
-# Lazarus Pages — implementation and visual review record
+# Lazarus Pages — finální technický a vizuální záznam
 
-Status: implementation and browser acceptance have been executed. Independent fresh-context review is still required before a final delivery claim. **Not published. No live game or live public GitHub repository was tested.**
+**Nebylo publikováno. `GITHUB_PUBLICATION_NOT_RUN`. `GAME_RUNTIME_NOT_RUN`.**
 
-## Selected basis
+## User-requested visual revision
 
-- The chosen selected motif was **Michroma / dark fracture**, with an oversized `LAZARUS` title, dark ruined landscape and a contained rift.
-- Visible app text was restricted to `LAZARUS`, `Čeština pro rozšíření`, relevant download/install content and the known counts `239`, `672`, `1 902`.
-- AI/model/token commentary and the eyebrow `LOKALIZACE / DLC` were omitted from app content. Lower attribution retains Kubinx 1.2 without unnecessary duplication.
-- `public/downloads/Cronos-Windows_P.pak` is a byte-identical copy of the preserved current package, not a repack. SHA-256 `ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c` was checked independently in tests.
-- Full static output is `dist/`, with relative project-page asset links. No backend, portal overlay or dev server is required once deployed.
+The first preview used one final layout with only subtle motion differences. The user correctly rejected that comparison; a real browser probe confirmed the switches executed animations while their settled composition stayed visually the same. The approved 2026-12-13 revision is documented in `docs/superpowers/specs/2026-12-13-distinct-motion-designs-design.md`.
 
-## Candidate recommendations
+All three current choices retain the approved Michroma/dark Lazarus direction but have different final compositions:
 
-1. **Tichá anomálie (recommended for the simplest public page).** The calm title-mask entrance and restrained line let the title and download dominate. Its 1.15-second background settle is the least distracting of the three. Framer Motion variants `quietFade` are bounded once-only transitions; user reduced-motion bypasses them.
-2. **Průchod portálem.** The modest 1.06→1 scene scale and 0.94→1 title approach communicate moving into the scene. Best if the user wants an explicitly cinematic welcome without an endless orbit/smoke effect. The line is intentionally shorter.
-3. **Signál.** A one-time title and line reveal using clipping and opacity, bounded under one second. Most technical/explicit of the accepted three variants, not an endless blinking or repeated scan.
+1. **Tichá anomálie:** left-aligned title, restrained image and compact subtitle block. The title rises out of its mask.
+2. **Průchod portálem:** much larger centered title and content, brighter central scene and a noticeable 1.26-to-1 spatial approach.
+3. **Signál:** split-screen layout, contained landscape panel on the left, text on the right, technical borders and counters. The title reveals while entering from the right.
 
-These remain three choices for the user, not an imposed final release direction. All share one tested content/layout system and preserve the counter on preview switching.
+The preview switcher's **Přehrát animaci znovu** replays even the already-selected composition. Each title/image/line uses a motion-and-replay-specific key; the download hook is not remounted, and switching or replaying does not add a local download. The maximum motion configuration is 1.4 seconds; all are one-time transitions. Reduced-motion mode uses the readable final layout without animation. Mobile layouts stack and reflow rather than copy desktop positions.
 
-## Browser findings that changed implementation
+Screenshot review at 1440/390/320 covers all three choices. Browser geometry checks explicitly distinguish centered portal and right-aligned signal and check the contained scene; test screenshots use the clearly documented **fictional API fixture count 137**, not a real repository measurement.
 
-- A missing positioned `main` context placed the CRONOS header behind the preview switcher. `main { position: relative; }` restored the header below the switcher at desktop/mobile.
-- `%PUBLIC_URL%` remained unresolved under relative-base handling and broke the font stylesheet. Relative public links and an assertion for no leftover `%PUBLIC_URL%` fixed that.
-- A demo could inherit the configured GitHub URL and attempt to fetch that rather than the real local PAK. The download now resolves to the local asset whenever `isDemo` is true.
-- A local missing-config download should not be relabelled as a public GitHub count; interception is gated specifically on demo mode, and a busy repeated click is prevented from creating another unintended transfer.
-- The scene is resized only by the browser: original PNG 1024px retained as a 73,674-byte WebP, well below the previous image size. A preloader is not blocking the title.
-- Motion tests wait for actual final opacity rather than mistaking `networkidle` for the end of the Framer Motion sequence.
-- Subpath checks now load the page's local fonts/script/media and obtain the actual PAK at the subpath with HEAD. The last check preserves the original prefix via `route.fetch`/`route.fulfill`, rather than relying on `continue` URL substitution whose final URL changed the observation target.
+## Review fixes
 
-## Acceptance executed
+Independent review of `b02b567` found two Important local-storage/download findings. They have been corrected, with failing-then-passing Node and browser tests:
 
-`npm run verify:all` ran test suites totalling **30 Node tests + 13 Playwright tests** at the time of the demo-guard fix. Covers static configuration, malformed payload/duplicate assets/type validation, storage noise, API request cancellation, both download modes, real PAK retrieval, persisted count, unsafe request transitions, normal and reduced motion, responsive widths, project subpaths, and unchanged game files.
+- Reading the `window.localStorage` property itself is now protected. Missing, denied, malformed or throwing storage no longer crashes the page or click action. A successful real download with unavailable persistence displays **Lokální počet stažení nelze v tomto prohlížeči uložit**, not a fabricated zero/NaN. Corrupted but readable data still safely resets to zero.
+- The Blob anchor must execute before a local download is persisted. A throwing trigger no longer leaves a phantom count. The click handler has error cleanup, and repeated busy clicks cannot launch unintended duplicate transfers.
+- `unconfigured` now says the counter is unavailable, while temporary API failures retain the temporary wording.
 
-The warning `./fonts.css doesn't exist at build time, it will remain unchanged to be resolved at runtime` is generated by Vite for the intentional relative public link. It is a tool warning, not an unexamined asset failure; actual public `dist/fonts.css`, font requests and a project-subpath HEAD/GET workflow are tested.
+No backend stores or invents unique visitors. Public production still reads only the exact PAK asset's `download_count` from the latest configured public GitHub Release without embedding a token.
 
-## Remaining limits
+## Evidence
 
-- No live repository was contacted. The configured repository in `scripts/build-test.mjs` is explicitly fictional `cronos-test/cronos-test-lazarus` and the github API is intercepted.
-- No launch, release creation, deployment or publication has happened. Real owner/repo/Release remain required.
-- Game runtime and live DLC behavior have not been tested. Source game, installed PAK and the full diff are not rewritten.
-- Derivative Kubinx license/permission questions were not declared solved. Attribution is kept; no license for the original translation was invented.
-- There is no dedicated backend to normalize download telemetry globally. Release `download_count` belongs strictly to the one configured asset, not unique visitors or clicks on this website.
-- The selected illustration is illustrative, not official game art.
+Fresh final gate before independent follow-up review: **34 Node tests + 15 Playwright tests PASS**, `npm run verify:all`. Coverage includes three screenshot/layout families, actual Framer Motion starts/completions, replay identity, reduced motion before/after switching, exact asset count, API errors, unchanged counters on replay, actual PAK download/persistence, denied browser storage, original PAK hashes and project-subpath assets. Latest uncommitted-artifact review status is separate in `docs/test-report.json`; final independent review is requested on committed sources.
 
-Further independent code review and its findings will be recorded separately before final delivery. Last capability to verify after that review: rebuild `npm run verify:all` and rerun the actual PAK/game hash assertions. Add final counts only from those actual reported results.
+Vite deliberately reports that the relative `./fonts.css` public link resolves at runtime. Built output and browser requests verify the file, fonts, image, and local PAK both at root and under a project subpath.
+
+The local illustrative scene remains 73,674 bytes with upstream/local font license material. The retained PAK is byte-identical to its preserved source: SHA-256 `ea3f19cf8db035694a57f364d766da030a2149530fee1fbfea85d33cbfdca92c`.
+
+## Limits and handoff
+
+- Actual GitHub owner/repository/Release have not been supplied. The test repository is fictitious and intercepted, so real repository availability is not tested.
+- Permission/license questions about the original derived translation are not declared solved; attribution is retained without inventing an upstream license.
+- The illustrative landscape is not official game artwork. Game and DLC runtime has not been launched.
+- Browser acceptance targets system Chrome; other browser engines have not been tested.
+- Final user choice remains open between the three demonstrably different options; no publication is performed.
+
+Production configuration and deployment steps are in `README.md`. Real publication requires fresh user approval and actual release inputs.

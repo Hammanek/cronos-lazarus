@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/github-latest.json', import.meta.url), 'utf8'));
 const apiPath = '/repos/cronos-test/cronos-test-lazarus/releases/latest';
 const apiUrl = `https://api.github.com${apiPath}`;
-const shots = resolve(process.cwd(), '.superpowers/sdd/2026-12-13-cronos-lazarus-page/browser/final');
+const shots = resolve(process.cwd(), '.superpowers/sdd/2026-12-13-distinct-motion-designs/browser/final');
 const storageKey = 'cronos-cz-demo-downloads-v1';
 const variants = ['quiet', 'portal', 'signal'];
 
@@ -98,6 +98,46 @@ for (const mode of variants) {
     await page.screenshot({ path: `${shots}/${mode}-reduced-motion.png` });
   });
 }
+
+test('variants have truly distinct settled layouts and a replayable motion', async ({ page }) => {
+  const layouts = [];
+  for (const [mode, position] of [['quiet', 0], ['portal', 1], ['signal', 2]]) {
+    await ready(page, `/?motion=${mode}&demo=1`);
+    await expect(page.locator('#hero-title')).toHaveCSS('opacity', '1');
+    if (position > 0) {
+      await page.locator('.preview-switcher__buttons button').nth(position).click();
+      await expect.poll(async () => page.locator('#hero-title').evaluate((title) => title.getAnimations().filter((animation) => ['running', 'pending'].includes(animation.playState)).length)).toBe(0);
+    }
+    layouts.push(await page.evaluate(() => {
+      const copy = document.querySelector('.hero__copy').getBoundingClientRect();
+      return { mode: document.querySelector('.hero').className, center: Math.round(copy.left + copy.width / 2), width: Math.round(copy.width), alignment: getComputedStyle(document.querySelector('.hero__copy')).textAlign, sceneClip: getComputedStyle(document.querySelector('.hero__scene')).clipPath };
+    }));
+    const counterBefore = await page.locator('.download-counter__value').textContent();
+    await page.getByRole('button', { name: 'Přehrát animaci znovu' }).click();
+    if (mode !== 'signal') {
+      await expect.poll(async () => page.locator('#hero-title').evaluate((title) => title.getAnimations().filter((animation) => ['running', 'pending'].includes(animation.playState)).length)).toBeGreaterThan(0);
+    }
+    await expect.poll(async () => page.locator('#hero-title').evaluate((title) => title.getAnimations().filter((animation) => ['running', 'pending'].includes(animation.playState)).length)).toBe(0);
+    await expect(page.locator('.download-counter__value')).toHaveText(counterBefore);
+  }
+  expect(layouts[1].alignment).toBe('center');
+  expect(Math.abs(layouts[1].center - 720)).toBeLessThan(12);
+  expect(Math.abs(layouts[0].center - layouts[1].center)).toBeGreaterThan(150);
+  expect(layouts[2].center).toBeGreaterThan(720);
+  expect(layouts[2].sceneClip).not.toBe('none');
+  await page.screenshot({ path: `${shots}/signal-distinct-replayed.png` });
+});
+
+test('denied browser storage leaves the page and download usable without a fake zero', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('Denied', 'SecurityError'); } }));
+  await ready(page, '/?demo=1');
+  await expect(page.locator('.download-counter__unavailable')).toContainText('Lokální počet stažení nelze');
+  const download = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Stáhnout češtinu' }).click();
+  expect((await download).suggestedFilename()).toBe('Cronos-Windows_P.pak');
+  await expect(page.locator('.download-counter__unavailable')).toContainText('Lokální počet stažení nelze');
+  await expect(page.locator('body')).not.toContainText('NaN');
+});
 
 test('GitHub accepts only the configured asset count without credentials', async ({ page }) => {
   await page.route(apiUrl, async (route) => {

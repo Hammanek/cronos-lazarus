@@ -25,7 +25,7 @@ export function triggerBlobDownload(blob, assetName) {
 export async function startLocalDownload({
   url,
   assetName = 'Cronos-Windows_P.pak',
-  storage = globalThis.localStorage,
+  storage,
   fetcher = globalThis.fetch,
   triggerBlobDownload: trigger = triggerBlobDownload,
 }) {
@@ -33,9 +33,8 @@ export async function startLocalDownload({
     const response = await fetcher(url);
     if (!response?.ok) return { ok: false, count: null };
     const blob = await response.blob();
-    const count = incrementLocalCount(storage);
     trigger(blob, assetName);
-    return { ok: true, count };
+    return { ok: true, count: incrementLocalCount(storage) };
   } catch {
     return { ok: false, count: null };
   }

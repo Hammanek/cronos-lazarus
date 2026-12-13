@@ -15,6 +15,7 @@ export const CONTENT = Object.freeze({
   ],
   attribution: 'Neoficiální komunitní lokalizace na základě Kubinx 1.2. Projekt není spojen s Bloober Team.',
   downloadLabel: 'Stáhnout češtinu',
+  replayLabel: 'Přehrát animaci znovu',
 });
 
 export const LOCAL_COUNTER_LABEL = 'Stažení v tomto prohlížeči';

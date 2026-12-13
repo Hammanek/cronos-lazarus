@@ -53,24 +53,35 @@ function validCount(value) {
   return Number.isSafeInteger(value) && value >= 0;
 }
 
-export function readLocalCount(storage, key = LOCAL_STORAGE_KEY) {
+export function getLocalStorage(scope = globalThis) {
   try {
-    const raw = storage?.getItem(key);
+    return scope.localStorage || null;
+  } catch {
+    return null;
+  }
+}
+
+export function readLocalCount(storage = getLocalStorage(), key = LOCAL_STORAGE_KEY) {
+  try {
+    if (!storage) return null;
+    const raw = storage.getItem(key);
     if (raw === null || raw === undefined || String(raw).trim() === '') return 0;
     const count = Number(raw);
     return validCount(count) ? count : 0;
   } catch {
-    return 0;
+    return null;
   }
 }
 
-export function incrementLocalCount(storage, key = LOCAL_STORAGE_KEY) {
-  const next = readLocalCount(storage, key) + 1;
-  if (!validCount(next)) return 0;
+export function incrementLocalCount(storage = getLocalStorage(), key = LOCAL_STORAGE_KEY) {
+  const current = readLocalCount(storage, key);
+  if (current === null) return null;
+  const next = current + 1;
+  if (!validCount(next)) return null;
   try {
-    storage?.setItem(key, String(next));
+    storage.setItem(key, String(next));
     return next;
   } catch {
-    return 0;
+    return null;
   }
 }

@@ -90,7 +90,7 @@ test('invalid repository parameters cannot be turned into a different release UR
 
 test('local download counter has its own versioned, non-global storage key', () => {
   assert.equal(LOCAL_STORAGE_KEY, 'cronos-cz-demo-downloads-v1');
-  assert.equal(readLocalCount(null), 0);
+  assert.equal(readLocalCount(null), null);
   assert.equal(readLocalCount({ getItem: () => '4' }), 3 + 1);
 });
 
@@ -101,6 +101,11 @@ test('local counter handles malformed and blocked storage without NaN', () => {
     assert.equal(incrementLocalCount(storage), 1, raw);
   }
   const blocked = { getItem() { throw new Error('Storage denied'); }, setItem() { throw new Error('Storage denied'); } };
-  assert.equal(readLocalCount(blocked), 0);
-  assert.equal(incrementLocalCount(blocked), 0);
+  assert.equal(readLocalCount(blocked), null);
+  assert.equal(incrementLocalCount(blocked), null);
+});
+
+test('unavailable storage is not reported as zero or NaN after a real download', () => {
+  assert.equal(readLocalCount(null), null);
+  assert.equal(incrementLocalCount(null), null);
 });

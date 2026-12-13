@@ -9,6 +9,7 @@ export default function App() {
   const [motionMode, setMotionMode] = useState(() => (
     normalizeMotion(new URLSearchParams(window.location.search).get('motion'))
   ));
+  const [replayKey, setReplayKey] = useState(0);
 
   const selectMotion = (next) => {
     setMotionMode(next);
@@ -20,9 +21,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">Přejít na obsah</a>
-      <PreviewSwitcher selected={motionMode} onSelect={selectMotion} />
+      <PreviewSwitcher selected={motionMode} onSelect={selectMotion} onReplay={() => setReplayKey((value) => value + 1)} />
       <main id="main">
-        <Hero motionMode={motionMode} />
+        <Hero motionMode={motionMode} replayKey={replayKey} />
         <Installation />
       </main>
     </MotionConfig>
