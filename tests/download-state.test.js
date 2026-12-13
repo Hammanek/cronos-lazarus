@@ -36,7 +36,7 @@ test('API failures remain unavailable, not a fabricated successful count', () =>
 
 test('only a plain primary-button click can initiate local demo download', () => {
   const event = { button: 0, defaultPrevented: false, ctrlKey: false, metaKey: false, shiftKey: false, altKey: false };
-  assert.equal(shouldInterceptDownload(event), true);
+  assert.equal(shouldInterceptDownload(event, true), true);
   for (const change of [
     { button: 1 },
     { ctrlKey: true },
@@ -45,7 +45,7 @@ test('only a plain primary-button click can initiate local demo download', () =>
     { altKey: true },
     { defaultPrevented: true },
   ]) {
-    assert.equal(shouldInterceptDownload({ ...event, ...change }), false);
+    assert.equal(shouldInterceptDownload({ ...event, ...change }, true), false);
   }
 });
 
@@ -64,6 +64,12 @@ test('successful local PAK fetch increments once, then supplies a Blob download'
   assert.equal(result.count, 1);
   assert.deepEqual(events, [[16, 'Cronos-Windows_P.pak']]);
   assert.equal(LOCAL_COUNTER_LABEL, 'Stažení v tomto prohlížeči');
+});
+
+test('missing repository does not reinterpret local fallback as a public GitHub count', () => {
+  const event = { button: 0, defaultPrevented: false, ctrlKey: false, metaKey: false, shiftKey: false, altKey: false };
+  assert.equal(shouldInterceptDownload(event, false), false);
+  assert.equal(shouldInterceptDownload(event, true), true);
 });
 
 test('404 and blocked local fetch cannot increment or claim a download', async () => {

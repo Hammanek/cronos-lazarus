@@ -1,7 +1,8 @@
 import { incrementLocalCount } from '../downloads.js';
 
-export function shouldInterceptDownload(event) {
-  return !event.defaultPrevented
+export function shouldInterceptDownload(event, isDemo) {
+  return isDemo === true
+    && !event.defaultPrevented
     && event.button === 0
     && !event.ctrlKey
     && !event.metaKey
